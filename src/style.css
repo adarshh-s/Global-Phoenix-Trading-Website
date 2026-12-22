@@ -871,3 +871,24 @@ html { scroll-padding-top: 120px; }
   .subnav { top: 96px; }
   .page-head { padding-top: 116px; }
 }
+
+/* Full company name in the logo: "Trading FZC" sits under "Global Phoenix" at a readable size */
+.brand__sub {
+  font-family: var(--sans); text-transform: none; letter-spacing: -0.02em;
+  font-size: 18px; font-weight: 400; opacity: .72; margin-top: 4px; line-height: 1;
+}
+.nav .brand__sub { font-size: 19px; }
+@media (max-width: 900px) { .nav .brand__sub { font-size: 16px; } }
+@media (max-width: 640px) { .nav .brand__sub, .brand__sub { font-size: 16px; } }
+@media (max-width: 900px) {
+  .nav .brand__name { font-size: 23px; }
+  .nav .brand__sub { font-size: 19px; margin-top: 5px; }
+}
+@media (max-width: 640px) {
+  .nav .brand__name { font-size: 22px; }
+  .nav .brand__sub, .brand__sub { font-size: 19px; }
+}
+/* "Trading FZC": 20px everywhere, same colour as "Global Phoenix" */
+.brand__sub, .nav .brand__sub { font-size: 20px; opacity: 1; color: inherit; }
+@media (max-width: 900px) { .brand__sub, .nav .brand__sub { font-size: 20px; } }
+@media (max-width: 640px) { .brand__sub, .nav .brand__sub { font-size: 20px; } }
