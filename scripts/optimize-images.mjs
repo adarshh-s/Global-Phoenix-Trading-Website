@@ -47,8 +47,8 @@ for (const [name, [widths, photo]] of Object.entries(images)) {
   }
 }
 
-// Logo: small WebP for the header/footer, 192px PNG for favicon and sharing.
-await sharp(src("logo.png")).resize({ width: 120 }).webp({ quality: 90 }).toFile(out("images/logo-120.webp"));
+// Logo (rendered from the vector PDF): WebP for the header/footer, 192px PNG for favicon and sharing.
+await sharp(src("logo.png")).resize({ width: 240 }).webp({ quality: 90 }).toFile(out("images/logo-240.webp"));
 await sharp(src("logo.png")).resize({ width: 192 }).png({ compressionLevel: 9, palette: true }).toFile(out("images/logo.png"));
 
 await sharp(src("logo.png")).resize({ width: 480 }).webp({ quality: 88 }).toFile(out("images/logo-480.webp"));
