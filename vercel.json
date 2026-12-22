@@ -1,0 +1,16 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/lubricants",
+      "destination": "/products#lubricants",
+      "permanent": true
+    },
+    {
+      "source": "/lubricants.html",
+      "destination": "/products#lubricants",
+      "permanent": true
+    }
+  ]
+}

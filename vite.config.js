@@ -9,7 +9,7 @@ const pages = ["index", "about", "products", "contact", "404"];
 /* ---------- SEO: one place for the site's address, company facts and page names ---------- */
 const SITE = "https://www.gpt-co.com";
 const PAGE_NAMES = { about: "About us", products: "Products", contact: "Contact" };
-const pageUrl = (page) => (page === "index" ? `${SITE}/` : `${SITE}/${page}.html`);
+const pageUrl = (page) => (page === "index" ? `${SITE}/` : `${SITE}/${page}`);
 
 const organization = {
   "@type": "Organization",

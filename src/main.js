@@ -47,7 +47,7 @@ document.addEventListener("click", (e) => {
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if (a.target === "_blank" || a.hasAttribute("download")) return;
   const url = new URL(a.href, location.href);
-  if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+  if (url.origin !== location.origin || !/(\.html|\/[^./]*)$/.test(url.pathname)) return;
   if (url.pathname === location.pathname) return; // same page (hash links scroll normally)
   if (reduceMotion.matches) return;
   e.preventDefault();
@@ -94,7 +94,7 @@ if (location.hash && lenis) {
 const prefetched = new Set([location.pathname]);
 const prefetch = (href) => {
   const url = new URL(href, location.href);
-  if (url.origin !== location.origin || prefetched.has(url.pathname) || !/\.html$|\/$/.test(url.pathname)) return;
+  if (url.origin !== location.origin || prefetched.has(url.pathname) || !/(\.html|\/[^./]*)$/.test(url.pathname)) return;
   prefetched.add(url.pathname);
   const link = document.createElement("link");
   link.rel = "prefetch";

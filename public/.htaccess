@@ -13,7 +13,16 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   # The lubricants page is now a section of the products page
-  RewriteRule ^lubricants\.html$ /products.html#lubricants [NE,L,R=301]
+  RewriteRule ^lubricants(\.html)?$ /products#lubricants [NE,L,R=301]
+
+  # Clean addresses: /contact.html -> /contact, and /contact serves contact.html
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [L,R=301]
+  RewriteRule ^index$ / [L,R=301]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
 # Compress text files
