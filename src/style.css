@@ -663,3 +663,13 @@ a.contact-card:hover { background: #fff; transform: translateY(-3px); }
   .products--4 { gap: 36px; }
   .rig-frame { aspect-ratio: 4 / 4.4; }
 }
+
+/* Quote form: email/phone row, spam trap, sending states */
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.quote { position: relative; }
+.quote button[disabled] { opacity: .6; cursor: progress; }
+.quote__note.is-ok { color: #1f7a3f; }
+.quote__note.is-error { color: var(--red); }
+.quote__note a { color: inherit; }
+@media (max-width: 640px) { .field-row { grid-template-columns: 1fr; gap: 0; } }

@@ -58,16 +58,30 @@
             </figcaption>
           </figure>
 
-          <form class="quote" id="quote-form" novalidate>
+          <form class="quote" id="quote-form" action="send.php" method="post" novalidate>
             <span class="label mono">Request a quotation</span>
             <h2 class="quote__title">Tell us what you need.</h2>
             <div class="field">
               <input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required />
               <label for="f-name">Your name*</label>
             </div>
+            <div class="field-row">
+              <div class="field">
+                <input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" inputmode="email" required />
+                <label for="f-email">Email*</label>
+              </div>
+              <div class="field">
+                <input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" />
+                <label for="f-phone">Phone or WhatsApp</label>
+              </div>
+            </div>
             <div class="field">
               <input id="f-company" name="company" type="text" placeholder=" " autocomplete="organization" />
               <label for="f-company">Company</label>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Leave this empty</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
             <fieldset class="field field--choice">
               <legend class="mono">What do you need?</legend>
@@ -88,7 +102,7 @@
               <label for="f-details">Part numbers, quantities or details*</label>
             </div>
             <button type="submit" class="btn btn--dark btn--arrow btn--full">Send request <i class="arrow-dot"></i></button>
-            <p class="quote__note" role="status" aria-live="polite">This opens your email app with your request filled in, addressed to info@gpt-co.com.</p>
+            <p class="quote__note" role="status" aria-live="polite">We reply from info@gpt-co.com, usually within one working day.</p>
           </form>
         </div>
       </section>

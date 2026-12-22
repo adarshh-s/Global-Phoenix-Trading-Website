@@ -226,33 +226,51 @@ if (filterBtns.length) {
 }
 
 /* ===============================================================
-   Contact: quote form → prefilled email
+   Contact: quote form → send.php on the server (emails info@gpt-co.com)
 ================================================================ */
 const form = $("#quote-form");
 if (form) {
   const note = $(".quote__note");
-  form.addEventListener("submit", (e) => {
+  const button = $("button[type=submit]", form);
+  const label = button.firstChild;
+  const setNote = (text, state, html = false) => {
+    note.classList.remove("is-ok", "is-error");
+    if (state) note.classList.add(state);
+    html ? (note.innerHTML = text) : (note.textContent = text);
+  };
+  const fallback = 'Please email <a href="mailto:info@gpt-co.com">info@gpt-co.com</a> or call <a href="tel:+971521710484">+971 52 171 0484</a>.';
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    let ok = true;
+    let firstBad = null;
     $$("[required]", form).forEach((f) => {
-      const bad = !f.value.trim();
+      const bad = !f.value.trim() || (f.type === "email" && !f.checkValidity());
       f.closest(".field").classList.toggle("has-error", bad);
-      if (bad && ok) f.focus();
-      if (bad) ok = false;
+      if (bad && !firstBad) firstBad = f;
     });
-    if (!ok) { note.textContent = "Please add your name and the parts you need."; return; }
-    const d = new FormData(form);
-    const body = [
-      `Name: ${d.get("name")}`,
-      `Company: ${d.get("company") || "-"}`,
-      `What I need: ${d.get("need")}`,
-      `Machine make and model: ${d.get("machine") || "-"}`,
-      "",
-      "Part numbers, quantities or details:",
-      d.get("details"),
-    ].join("\n");
-    window.location.href = `mailto:info@gpt-co.com?subject=${encodeURIComponent(`Quotation request: ${d.get("need")}`)}&body=${encodeURIComponent(body)}`;
-    note.textContent = "Your email app should now open with the request filled in. If it does not, email info@gpt-co.com.";
+    if (firstBad) {
+      firstBad.focus();
+      setNote("Please add your name, a valid email address and the parts you need.", "is-error");
+      return;
+    }
+
+    button.disabled = true;
+    label.textContent = "Sending… ";
+    setNote("Sending your request…");
+    try {
+      const res = await fetch(form.getAttribute("action"), { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) throw new Error(data?.message || "Request failed");
+      form.reset();
+      setNote(data.message, "is-ok");
+    } catch (err) {
+      const msg = err instanceof Error && err.message !== "Request failed" && !/fetch|JSON|network/i.test(err.message) ? err.message + " " : "We could not send your request. ";
+      setNote(msg.replace(/Please email.*$/, ""), "is-error");
+      note.insertAdjacentHTML("beforeend", fallback);
+    } finally {
+      button.disabled = false;
+      label.textContent = "Send request ";
+    }
   });
   form.addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("has-error"));
 }
