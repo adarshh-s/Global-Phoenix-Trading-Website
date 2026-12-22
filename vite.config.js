@@ -32,6 +32,19 @@ const organization = {
   },
   areaServed: "Worldwide",
   knowsAbout: ["Drill rig spare parts", "Heavy equipment spare parts", "DTH drilling tools", "Grease and lubricants"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Mining spare parts and tools",
+    itemListElement: [
+      ["Drill rig parts", "Spare parts for Sandvik and Epiroc drill rigs", "drill-rig-parts"],
+      ["Heavy equipment parts", "Spare parts for Komatsu, CAT and Volvo machines", "heavy-equipment"],
+      ["DTH drilling tools", "Drill pipes, subs, DTH hammers, hammer spares and button bits", "dth-tools"],
+      ["Grease and lubricants", "Greases, rock drill oil, engine, hydraulic, gear and compressor oils", "lubricants"],
+    ].map(([name, description, id]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Product", name, description, url: `${SITE}/products#${id}` },
+    })),
+  },
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
@@ -108,7 +121,7 @@ function seo() {
         const graph = [
           organization,
           {
-            "@type": "WebPage",
+            "@type": { about: "AboutPage", contact: "ContactPage" }[page] || "WebPage",
             "@id": `${url}#webpage`,
             url,
             name: title,

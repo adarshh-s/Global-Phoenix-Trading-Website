@@ -728,7 +728,8 @@ a.contact-card:hover { background: #fff; transform: translateY(-3px); }
 
 /* Slider dots: 24px tap targets, same small dot drawn inside */
 .slider__dots { gap: 0; }
-.slider__dots button { box-sizing: content-box; padding: 8.5px; }
+.slider__dots button { box-sizing: content-box; padding: 12.5px 8.5px; }
+.slider__dots { margin-top: 32px; }
 .slider__dots button, .slider__dots button[aria-selected="true"] { background-clip: content-box; }
 
 /* ===============================================================
