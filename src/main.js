@@ -1,11 +1,6 @@
-import "@fontsource-variable/geist";
-import "@fontsource-variable/geist-mono";
-import "./style.css";
-
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
