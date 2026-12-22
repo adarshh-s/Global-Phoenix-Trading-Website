@@ -701,3 +701,13 @@ a.contact-card:hover { background: #fff; transform: translateY(-3px); }
   .feature__media .feature__img { width: 100%; margin: 0; }
   .feature__media { aspect-ratio: 4 / 3; }
 }
+
+/* Tablet/mobile: media blocks span the column instead of sitting small and left-aligned */
+@media (max-width: 900px) {
+  .split-layout__media { max-width: none; }
+  .dth-head__plate { justify-self: stretch; width: 100%; aspect-ratio: 16 / 10; }
+  .dth-head__plate .dth-head__img { padding: 8% 14%; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .rig-frame { aspect-ratio: 3 / 2; }
+}
