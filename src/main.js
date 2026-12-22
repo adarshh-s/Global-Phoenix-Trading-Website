@@ -443,7 +443,6 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   }
   $$(".feature").forEach((f) => {
     gsap.from(f, { y: 60, autoAlpha: 0, duration: 1.2, ease, scrollTrigger: onEnter(f) });
-    if (window.innerWidth > 900) gsap.fromTo(f.querySelector(".feature__img"), { y: 60 }, { y: -20, ease: "none", scrollTrigger: { trigger: f, start: "top bottom", end: "bottom top", scrub: true } });
   });
 
   /* --- About --- */
