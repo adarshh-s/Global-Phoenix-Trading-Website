@@ -4,6 +4,8 @@ import "./style.css";
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,6 +66,55 @@ window.addEventListener("pageshow", (e) => {
 });
 
 /* ===============================================================
+   Smooth scrolling (mouse wheel and trackpad; touch stays native)
+================================================================ */
+let lenis = null;
+if (!reduceMotion.matches) {
+  lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95 });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+// In-page links (sub-nav, "See the range", skip link) glide to their target below the header
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || !lenis) return;
+  const id = a.getAttribute("href");
+  const target = id.length > 1 && document.querySelector(id);
+  if (!target) return;
+  e.preventDefault();
+  lenis.scrollTo(target, { duration: 1.2 });
+  history.replaceState(null, "", id);
+});
+// Arriving with a #hash from another page: land below the sticky header
+if (location.hash && lenis) {
+  window.addEventListener("load", () => {
+    const target = document.querySelector(location.hash);
+    if (target) lenis.scrollTo(target, { immediate: true });
+  }, { once: true });
+}
+
+/* ===============================================================
+   Faster page changes: fetch the next page while the visitor hovers its link
+================================================================ */
+const prefetched = new Set([location.pathname]);
+const prefetch = (href) => {
+  const url = new URL(href, location.href);
+  if (url.origin !== location.origin || prefetched.has(url.pathname) || !/\.html$|\/$/.test(url.pathname)) return;
+  prefetched.add(url.pathname);
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.href = url.pathname;
+  document.head.appendChild(link);
+};
+["pointerenter", "touchstart", "focusin"].forEach((type) =>
+  document.addEventListener(type, (e) => {
+    const a = e.target.closest?.("a[href]");
+    if (a) prefetch(a.href);
+  }, { passive: true, capture: true })
+);
+
+/* ===============================================================
    Navigation
 ================================================================ */
 const nav = $(".nav");
@@ -109,25 +160,49 @@ subLinks.forEach((a) => {
 const video = $(".hero__video");
 if (video) {
   const pauseBtn = $(".hero__pause");
+  const saveData = navigator.connection?.saveData;
   let userPaused = false;
+  let loaded = false;
+  let inView = true;
+
   const setPressed = (p) => {
     pauseBtn.setAttribute("aria-pressed", String(p));
     pauseBtn.setAttribute("aria-label", p ? "Play background video" : "Pause background video");
   };
+  const canPlay = () => loaded && !userPaused && inView && !reduceMotion.matches;
+  const sync = () => (canPlay() ? video.play().catch(() => {}) : video.pause());
+
+  // Load the video only after the page itself has finished loading, so it never
+  // competes with text, fonts and images. The poster image shows until then.
+  const loadVideo = () => {
+    if (loaded || reduceMotion.matches || saveData) return;
+    loaded = true;
+    video.src = window.matchMedia("(max-width: 820px)").matches ? video.dataset.small : video.dataset.large;
+    video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
+    sync();
+  };
+  const whenIdle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
+  if (document.readyState === "complete") whenIdle(loadVideo);
+  else window.addEventListener("load", () => whenIdle(loadVideo), { once: true });
+
   pauseBtn.addEventListener("click", () => {
-    userPaused = !video.paused;
-    userPaused ? video.pause() : video.play().catch(() => {});
+    userPaused = !userPaused;
+    if (!userPaused) loadVideo();
+    sync();
     setPressed(userPaused);
   });
   const applyMotionPref = () => {
-    if (reduceMotion.matches) { video.removeAttribute("autoplay"); video.pause(); html.classList.add("reduced"); }
-    else { html.classList.remove("reduced"); if (!userPaused) video.play().catch(() => {}); }
+    html.classList.toggle("reduced", reduceMotion.matches || !!saveData);
+    sync();
   };
   applyMotionPref();
-  reduceMotion.addEventListener("change", applyMotionPref);
+  reduceMotion.addEventListener("change", () => {
+    if (!reduceMotion.matches && document.readyState === "complete") loadVideo();
+    applyMotionPref();
+  });
   new IntersectionObserver(([entry]) => {
-    if (reduceMotion.matches || userPaused) return;
-    entry.isIntersecting ? video.play().catch(() => {}) : video.pause();
+    inView = entry.isIntersecting;
+    sync();
   }).observe(video);
 }
 
@@ -313,8 +388,10 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
       .from([".page-head__lead", ".page-head__actions"], { y: 18, autoAlpha: 0, duration: 1.1, stagger: 0.08 }, 0.45);
     const img = $(".page-head__img");
     if (img) {
-      tl.from(img, { clipPath: "inset(100% 0% 0% 0% round 16px)", duration: 1.5, ease: "expo.inOut" }, 0.1)
-        .from(img.querySelector("img"), { scale: 1.25, duration: 2, ease: "expo.out" }, 0.5);
+      // Gentle reveal: the photo is visible from the first frame (good for load speed),
+      // it just settles in from a slight inset and zoom.
+      tl.from(img, { clipPath: "inset(6% 6% 6% 6% round 16px)", duration: 1.4, ease: "expo.out" }, 0)
+        .from(img.querySelector("img"), { scale: 1.12, duration: 1.8, ease: "expo.out" }, 0);
     }
     if ($(".contact-cards")) tl.from(".contact-card", { y: 30, autoAlpha: 0, duration: 1, stagger: 0.08, ease }, 0.3);
     const failSafe = setTimeout(() => tl.progress(1), 6000);

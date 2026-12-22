@@ -32,8 +32,33 @@ function htmlPartials() {
   };
 }
 
+/**
+ * Preload the two Latin font files so text renders in Geist from the first paint
+ * (no layout jump when the web font swaps in). Build only: needs hashed names.
+ */
+function preloadFonts() {
+  return {
+    name: "preload-fonts",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        const fonts = Object.keys(ctx.bundle).filter((f) => /geist(-mono)?-latin-wght-normal-[\w-]+\.woff2$/.test(f));
+        return {
+          html,
+          tags: fonts.map((f) => ({
+            tag: "link",
+            attrs: { rel: "preload", as: "font", type: "font/woff2", href: `/${f}`, crossorigin: "" },
+            injectTo: "head-prepend",
+          })),
+        };
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [htmlPartials()],
+  plugins: [htmlPartials(), preloadFonts()],
   build: {
     rollupOptions: {
       input: Object.fromEntries(pages.map((p) => [p, resolve(root, `${p}.html`)])),

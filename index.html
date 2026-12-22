@@ -4,10 +4,9 @@
     <!-- @include head -->
     <title>Global Phoenix Trading FZC | Mining, drilling & industrial equipment solutions</title>
     <meta name="description" content="Spare parts for Sandvik and Epiroc drill rigs, Komatsu, CAT and Volvo machines, DTH drilling tools, and grease and lubricants. Global Phoenix Trading FZC, Ajman Freezone, UAE." />
-    <link rel="preload" as="image" href="/video/hero-poster.jpg" />
     <meta property="og:title" content="Global Phoenix Trading FZC" />
     <meta property="og:description" content="Mining, drilling & industrial equipment solutions." />
-    <meta property="og:image" content="/video/hero-poster.jpg" />
+    <meta property="og:image" content="/images/og/hero-poster.jpg" />
   </head>
   <body data-page="index">
     <!-- @include header -->
@@ -16,10 +15,8 @@
       <!-- HERO -->
       <section class="hero">
         <div class="hero__media">
-          <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/video/hero-poster.jpg" aria-hidden="true">
-            <source src="/video/hero-720.mp4" type="video/mp4" media="(max-width: 820px)" />
-            <source src="/video/hero-1080.mp4" type="video/mp4" />
-          </video>
+          <img class="hero__poster" src="/video/hero-poster-1920.webp" srcset="/video/hero-poster-900.webp 900w, /video/hero-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="" />
+          <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" data-small="/video/hero-720.mp4" data-large="/video/hero-1080.mp4"></video>
         </div>
         <div class="hero__inner">
           <div class="hero__content">
@@ -91,28 +88,28 @@
           </div>
           <div class="products products--4" data-stagger>
             <a href="products.html#drill-rig-parts" class="product">
-              <div class="product__img"><img src="/images/card-drill-parts.jpg" alt="Gears, bearings and shafts laid out on a workbench" loading="lazy" /></div>
+              <div class="product__img"><img decoding="async" width="1200" height="800" src="/images/card-drill-parts-1200.webp" srcset="/images/card-drill-parts-600.webp 600w, /images/card-drill-parts-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="Gears, bearings and shafts laid out on a workbench" loading="lazy" /></div>
               <span class="code mono">Sandvik · Epiroc</span>
               <h3>Drill rig parts</h3>
               <p>Spare parts for Sandvik and Epiroc drill rigs</p>
               <span class="product__more"><span>View parts</span><i aria-hidden="true"></i></span>
             </a>
             <a href="products.html#heavy-equipment" class="product">
-              <div class="product__img"><img src="/images/card-heavy.jpg" alt="Yellow mining dump truck" loading="lazy" /></div>
+              <div class="product__img"><img decoding="async" width="1200" height="803" src="/images/card-heavy-1200.webp" srcset="/images/card-heavy-600.webp 600w, /images/card-heavy-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 30vw" alt="Yellow mining dump truck" loading="lazy" /></div>
               <span class="code mono">Komatsu · CAT · Volvo</span>
               <h3>Heavy equipment parts</h3>
               <p>Spare parts for Komatsu, CAT and Volvo dump trucks and machines</p>
               <span class="product__more"><span>View parts</span><i aria-hidden="true"></i></span>
             </a>
             <a href="products.html#dth-tools" class="product">
-              <div class="product__img product__img--white"><img src="/images/card-dth.jpg" alt="DTH hammers and button bits" loading="lazy" /></div>
+              <div class="product__img product__img--white"><img decoding="async" width="600" height="450" src="/images/card-dth-600.webp" alt="DTH hammers and button bits" loading="lazy" /></div>
               <span class="code mono">DTH</span>
               <h3>DTH drilling tools</h3>
               <p>Hammers, bits, drill pipes, subs and hammer spares</p>
               <span class="product__more"><span>View tools</span><i aria-hidden="true"></i></span>
             </a>
             <a href="lubricants.html" class="product">
-              <div class="product__img product__img--white"><img src="/images/lubricants.jpg" alt="Grease drum, pail and engine oil bottles" loading="lazy" /></div>
+              <div class="product__img product__img--white"><img decoding="async" width="1500" height="740" src="/images/lubricants-1500.webp" srcset="/images/lubricants-750.webp 750w, /images/lubricants-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 45vw" alt="Grease drum, pail and engine oil bottles" loading="lazy" /></div>
               <span class="code mono">Grease · Oil</span>
               <h3>Grease and lubricants</h3>
               <p>Greases and oils for drill rigs, DTH hammers and heavy equipment</p>
@@ -133,7 +130,7 @@
           <div class="globe" aria-hidden="true">
             <div class="globe__ring"></div>
             <div class="globe__ring globe__ring--2"></div>
-            <img src="/images/logo.png" alt="" />
+            <img src="/images/logo-480.webp" width="480" height="437" loading="lazy" decoding="async" alt="" />
           </div>
         </div>
 
@@ -157,7 +154,7 @@
               <p data-reveal>Matched to your rig and your rock.</p>
               <span class="link-arrow">See the string <i></i></span>
             </div>
-            <img src="/images/dth-tools.jpg" alt="DTH hammers and button bits" loading="lazy" class="feature__img" />
+            <img decoding="async" width="657" height="658" src="/images/dth-tools-657.webp" alt="DTH hammers and button bits" loading="lazy" class="feature__img" />
           </a>
           <a href="lubricants.html" class="feature feature--blue">
             <div class="feature__text">
@@ -166,7 +163,7 @@
               <p data-reveal>It extends the life of parts and helps prevent breakdowns.</p>
               <span class="link-arrow">See lubricants <i></i></span>
             </div>
-            <img src="/images/lubricants.jpg" alt="Grease drum, pail and engine oil bottles" loading="lazy" class="feature__img feature__img--blend" />
+            <img decoding="async" width="1500" height="740" src="/images/lubricants-1500.webp" srcset="/images/lubricants-750.webp 750w, /images/lubricants-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 45vw" alt="Grease drum, pail and engine oil bottles" loading="lazy" class="feature__img feature__img--blend" />
           </a>
         </div>
       </section>

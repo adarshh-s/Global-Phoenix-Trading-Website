@@ -15,3 +15,5 @@ Photos from Pexels, free to use under the Pexels licence (no attribution require
 | ../video/hero-*.mp4 | https://www.pexels.com/video/17912075/ |
 
 Product images (DTH tools, lubricants, parts range, engine parts), komatsu.jpg and the logo come from the company's own brochures.
+
+Originals live in assets-src/images. After changing or adding one, run `npm run images` to rebuild the WebP files in public/.
