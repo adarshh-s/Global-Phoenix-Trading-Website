@@ -2,12 +2,18 @@
 
 Options -Indexes
 
+# Friendly not-found page
+ErrorDocument 404 /404.html
+
 # Always use HTTPS
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # The lubricants page is now a section of the products page
+  RewriteRule ^lubricants\.html$ /products.html#lubricants [NE,L,R=301]
 </IfModule>
 
 # Compress text files

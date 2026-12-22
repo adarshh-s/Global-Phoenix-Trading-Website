@@ -14,13 +14,12 @@ $$(".year").forEach((el) => (el.textContent = new Date().getFullYear()));
 /* ===============================================================
    Text splitting (masked word reveals, footer wordmark letters)
 ================================================================ */
+const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 function splitWords(el) {
-  el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
-  el.innerHTML = el.textContent
-    .trim()
-    .split(/\s+/)
-    .map((w) => `<span class="w" aria-hidden="true"><span>${w}</span></span>`)
-    .join(" ");
+  const text = el.textContent.replace(/\s+/g, " ").trim();
+  el.innerHTML =
+    `<span class="sr-only">${escapeHtml(text)}</span>` +
+    text.split(" ").map((w) => `<span class="w" aria-hidden="true"><span>${escapeHtml(w)}</span></span>`).join(" ");
 }
 $$(".split, .hero__title .line").forEach(splitWords);
 $$(".footer__word span").forEach((el) => {
@@ -420,12 +419,6 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.timeline({ scrollTrigger: onEnter(el, "top 82%") })
       .from(el, { clipPath: "inset(100% 0% 0% 0% round 16px)", duration: 1.4, ease: "expo.inOut" })
       .from(el.querySelector("img"), { scale: 1.15, duration: 1.8, ease: "expo.out" }, "-=0.8");
-  });
-
-  /* --- Numbers count up --- */
-  $$(".count").forEach((el) => {
-    const obj = { v: +(el.dataset.from || 0) };
-    gsap.to(obj, { v: +el.dataset.to, duration: 1.8, ease: "power2.out", scrollTrigger: onEnter(el.closest(".stats")), onUpdate: () => (el.textContent = Math.round(obj.v)) });
   });
 
   /* --- Home: ticker, products, globe, features --- */
