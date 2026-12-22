@@ -892,3 +892,8 @@ html { scroll-padding-top: 120px; }
 .brand__sub, .nav .brand__sub { font-size: 20px; opacity: 1; color: inherit; }
 @media (max-width: 900px) { .brand__sub, .nav .brand__sub { font-size: 20px; } }
 @media (max-width: 640px) { .brand__sub, .nav .brand__sub { font-size: 20px; } }
+
+/* Main navigation centred on the page */
+.nav__inner { position: relative; }
+.nav__links { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); gap: 36px; }
+.nav__links a { font-size: 15px; }
