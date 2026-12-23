@@ -116,7 +116,7 @@ $headers = implode("\r\n", [
 $sent = @mail(MAIL_TO, $encode($subject), $body, $headers, '-f' . MAIL_FROM);
 
 if (!$sent) {
-    respond(500, false, 'We could not send your request just now. Please email ' . MAIL_TO . ' or call +971 52 171 0484.');
+    respond(500, false, 'We could not send your request just now. Please email ' . MAIL_TO . ' or call +971 56 381 2097.');
 }
 
 respond(200, true, 'Thank you. Your request has been sent and we will reply to ' . $email . ' soon.');

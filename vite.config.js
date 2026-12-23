@@ -23,7 +23,7 @@ const organization = {
     "Specialist supplier of spare parts and tools for the mining industry: drill rig parts, heavy equipment parts, DTH drilling tools, and grease and lubricants.",
   foundingDate: "2025",
   email: "info@gpt-co.com",
-  telephone: "+971521710484",
+  telephone: "+971563812097",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Ajman",
@@ -48,7 +48,7 @@ const organization = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    telephone: "+971521710484",
+    telephone: "+971563812097",
     email: "info@gpt-co.com",
     availableLanguage: ["English"],
   },

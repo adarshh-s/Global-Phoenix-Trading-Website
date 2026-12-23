@@ -307,7 +307,7 @@ if (form) {
     if (state) note.classList.add(state);
     html ? (note.innerHTML = text) : (note.textContent = text);
   };
-  const fallback = 'Please email <a href="mailto:info@gpt-co.com">info@gpt-co.com</a> or call <a href="tel:+971521710484">+971 52 171 0484</a>.';
+  const fallback = 'Please email <a href="mailto:info@gpt-co.com">info@gpt-co.com</a> or call <a href="tel:+971563812097">+971 56 381 2097</a>.';
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
